@@ -5,10 +5,14 @@ if no_command "direnv"; then
 fi
 
 if has_command "direnv"; then
-  if [[ "$SHELL" = "/bin/bash" ]]; then
+  # Hook the shell that is running, not the login shell in $SHELL. A zsh hook
+  # evaluated in bash hits a top-level `return`, which ends the sourcing file:
+  # the rest of .bashrc would never run.
+  if is_bash; then
     eval "$(direnv hook bash)"
-  fi
-  if [[ "$SHELL" = "/bin/zsh" ]]; then
+  elif is_zsh; then
     eval "$(direnv hook zsh)"
+  elif is_fish; then
+    direnv hook fish | source
   fi
 fi
