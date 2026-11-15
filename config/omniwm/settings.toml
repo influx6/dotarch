@@ -100,9 +100,9 @@ centerFocusedColumn = "never"
 containerPrimarySpanPresets = [0.3333, 0.5, 0.6667]
 edgeGaps = true
 infiniteLoop = false
-resizeStepPercent = 2
+resizeStepPercent = 4
 singleWindowFit = "fill"
-visibleContainerCount = 3
+visibleContainerCount = 2
 
 [overview]
 enabled = true

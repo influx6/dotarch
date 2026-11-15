@@ -66,13 +66,26 @@
         "nemotron-3-nano": {
           "name": "nemotron-3-nano"
         },
-        "gemma3:27b": { "name": "gemma3:27b" },
-        "devstral-small-2:24b": { "name": "devstral-small-2:24b" },
-        "ministral-3:14b": { "name": "ministral-3:14b" },
+        "gemma3:27b": {
+          "name": "gemma3:27b"
+        },
+        "devstral-small-2:24b": {
+          "name": "devstral-small-2:24b"
+        },
+        "ministral-3:14b": {
+          "name": "ministral-3:14b"
+        },
         "llama2": {
           "name": "Llama 2"
         }
       }
+    }
+  },
+  "mcp": {
+    "fal": {
+      "type": "remote",
+      "url": "https://mcp.fal.ai/mcp-relay",
+      "enabled": true
     }
   }
 }
