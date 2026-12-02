@@ -12,6 +12,8 @@ return {
       ensure_installed = {
         -- JavaScript / TypeScript / Node
         "typescript-language-server",
+        "vtsls",
+        "js-debug-adapter",
         "prettier",
         "eslint_d",
         "eslint-lsp",
