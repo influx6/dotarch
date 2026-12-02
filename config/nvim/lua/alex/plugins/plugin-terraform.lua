@@ -1,11 +1,6 @@
 return {
 
     {
-        "mason-org/mason.nvim",
-        opts = { ensure_installed = { "tflint" } },
-    },
-
-    {
         "nvim-telescope/telescope.nvim",
         optional = true,
         specs = {

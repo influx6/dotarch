@@ -1,8 +1,10 @@
-model = "gpt-6.1-sol"
-model_provider = "litellm-gpt41"
-
-notify = ["/Users/darkvoid/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
-model_reasoning_effort = "low"
+model = "gpt-6.2-astra"
+model_provider = "openai"
+notify = [
+    "/Users/darkvoid/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient",
+    "turn-ended",
+]
+model_reasoning_effort = "medium"
 
 [model_providers.litellm-gpt4o]
 name = "gpt-4o"
@@ -25,6 +27,27 @@ trust_level = "trusted"
 [projects."/Users/darkvoid/dotarch"]
 trust_level = "trusted"
 
+[projects."/Users/darkvoid/Dev"]
+trust_level = "trusted"
+
+[projects."/Users/darkvoid/Dev/resume-optimizer-mvp/2026"]
+trust_level = "trusted"
+
+[projects."/Users/darkvoid/Dev/ewe_gamify/research"]
+trust_level = "trusted"
+
+[projects."/Users/darkvoid/Dev/ewe_platform"]
+trust_level = "trusted"
+
+[projects."/Users/darkvoid/Dev/ewe_gamify"]
+trust_level = "trusted"
+
+[projects."/Users/darkvoid/Dev/talstack"]
+trust_level = "trusted"
+
+[projects."/Volumes/Outside/Dev/ewe_platform"]
+trust_level = "trusted"
+
 [desktop]
 followUpQueueMode = "steer"
 external-agent-import-sync-item-types = "all"
@@ -32,6 +55,8 @@ external-agent-import-sync-enabled = true
 conversationDetailMode = "STEPS_COMMANDS"
 ambient-suggestions-enabled = true
 worktree-upstream-refresh-mode = "best-effort"
+sansFontSize = 14
+codeFontSize = 13
 
 [marketplaces.openai-bundled]
 source_type = "local"
@@ -41,6 +66,10 @@ source = "/Users/darkvoid/.codex/.tmp/bundled-marketplaces/openai-bundled"
 source_type = "local"
 source = "/Users/darkvoid/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
 
+[marketplaces.mattpocock]
+source_type = "git"
+source = "https://github.com/mattpocock/skills.git"
+
 [plugins."codex-app-tools@openai-bundled"]
 enabled = true
 
@@ -48,9 +77,6 @@ enabled = true
 enabled = true
 
 [plugins."unified-computer-use@openai-bundled"]
-enabled = true
-
-[plugins."code-review@openai-bundled"]
 enabled = true
 
 [plugins."visualize@openai-bundled"]
@@ -74,24 +100,51 @@ enabled = true
 [plugins."template-creator@openai-primary-runtime"]
 enabled = true
 
+[plugins."mattpocock-skills@mattpocock"]
+enabled = true
+
 [mcp_servers.node_repl]
-args = []
 command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
-startup_timeout_sec = 120
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY"]
+startup_timeout_sec = 120.0
 
 [mcp_servers.node_repl.env]
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
+BROWSER_USE_CODEX_APP_VERSION = "26.1111.71704"
+BROWSER_USE_TINYSKY_ENABLED = "1"
+CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+CODEX_HOME = "/Users/darkvoid/.codex"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
 NODE_REPL_NODE_MODULE_DIRS = "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
 NODE_REPL_NODE_PATH = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
 NODE_REPL_TRUSTED_CODE_PATHS = "/Users/darkvoid/.codex:/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
-CODEX_HOME = "/Users/darkvoid/.codex"
-BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
-BROWSER_USE_TINYSKY_ENABLED = "1"
-NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
-NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
-NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
-BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1007.41230"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/darkvoid/.codex/plugins/cache/openai-bundled/browser/26.1007.41230/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/darkvoid/.codex/plugins/cache/openai-bundled/browser/26.1111.71704/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/darkvoid/.codex/computer-use/Codex Computer Use.app"
-CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+
+[mcp_servers.fal]
+url = "https://mcp.fal.ai/mcp-relay"
+
+[mcp_servers.aws-mcp]
+command = "uvx"
+args = ["mcp-proxy-for-aws@latest", "https://aws-mcp.us-east-1.api.aws/mcp", "--metadata", "INSTALL_SOURCE=aws-cli"]
+
+[tui]
+screen_reader_detection_done = true
+
+[tui.model_availability_nux]
+"gpt-6.1-sol" = 4
+
+[hooks.state]
+
+[hooks.state."/Users/darkvoid/Dev/ewe_platform/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:8dfbca3ffc1071ba60e1f7b872d6d0c6e10ad5ed8b288cbbbaae1ef3ac8d52e5"
+
+[hooks.state."/Volumes/Outside/Dev/ewe_platform/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:8dfbca3ffc1071ba60e1f7b872d6d0c6e10ad5ed8b288cbbbaae1ef3ac8d52e5"
+
+[hooks.state."/Users/darkvoid/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:b47d5d76ed172c806274af09aee4f85604d27ad207026d256ed53e942486f7a0"
