@@ -122,10 +122,6 @@ return {
       local mason = require("mason")
       local mason_lspconfig = require("mason-lspconfig")
 
-      if vim.g.lazyvim_rust_diagnostics == "bacon-ls" then
-        vim.list_extend(opts.ensure_installed, { "bacon", "bacon-ls" })
-      end
-
       mason.setup(opts)
 
       local mr = require("mason-registry")
