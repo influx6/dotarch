@@ -1,9 +1,11 @@
 #!/bin/sh
 
 export GO111MODULE=on
-export GOROOT_BUILD=/home/darkside/Devlabs/src/go.googlesource.com/go
+export GOPATH=$HOME/go/src
+export GOBIN=$HOME/go/bin
+export GOROOT_BUILD=$HOME/go/src/go.googlesource.com/go
 
-export PATH=/home/darkstar/Devlabs/src/bin:$SRC/go.googlesource.com/go/bin:$Local/bin/go/bin:$PATH
+export PATH="$GOBIN:$HOME/go/src/bin:$HOME/go/bin:$SRC/go.googlesource.com/go/bin:$Local/bin/go/bin:$PATH"
 
 
 goget(){
