@@ -17,13 +17,15 @@ return {
         opts = {
             -- ensure these language parsers are installed
             ensure_installed = {
-                "bash", "c", "cpp", "css", "diff", "dockerfile", "go",
-                "gomod", "gosum", "graphql", "haskell", "html",
-                "javascript", "json", "jsonc", "latex", "lua", "luadoc",
-                "make", "markdown", "markdown_inline", "python",
-                "query", "regex", "rust", "scss", "sql", "svelte",
-                "terraform", "toml", "tsx", "typescript", "typst", "vim",
-                "vimdoc", "vue", "yaml",
+                "bash", "zsh", "c", "cpp", "cmake", "css", "diff",
+                "dockerfile", "git_config", "gitcommit", "git_rebase",
+                "gitignore", "gitattributes", "glsl", "go", "gomod",
+                "gowork", "gosum", "graphql", "haskell", "helm", "html",
+                "java", "javascript", "json", "jsonc", "latex", "bibtex",
+                "lua", "luadoc", "make", "markdown", "markdown_inline",
+                "python", "query", "regex", "ruby", "rust", "sql",
+                "terraform", "hcl", "toml", "tsx", "typescript", "vim",
+                "vimdoc", "yaml",
             },
         },
     },
